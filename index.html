@@ -1,1 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battersea Village Estate — Financial Arrangement (v2)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0f17; color: #f1f5f9; font-family: system-ui, sans-serif; }
+  header { background: #111827; border-bottom: 1px solid #1f2937; padding: 12px 16px; }
+  h1 { font-size: 15px; color: #fff; }
+  .sub { font-size: 11px; color: #94a3b8; }
+  .prov { font-size: 10.5px; color: #fbbf24; margin-top: 4px; }
+  .nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; margin-top: 8px; }
+  button { padding: 9px 10px; border: 1px solid #334155; border-radius: 6px; background: #1e293b; color: #cbd5e1; cursor: pointer; font-size: 12px; font-weight: 600; }
+  button.act { outline: 2px solid #fff; outline-offset: 1px; filter: brightness(1.25); }
+  .view { display: none; padding: 12px; max-width: 1180px; margin: 0 auto; flex-direction: column; gap: 10px; overflow-x: auto; }
+  .view.active { display: flex; }
+  svg { width: 100%; min-width: 900px; background: #111827; border: 1px solid #1f2937; border-radius: 8px; }
+  .flow { fill: none; stroke-width: 3.5; stroke-dasharray: 9 7; stroke-linecap: round; }
+  .trust { stroke: #3b82f6; } .own { stroke: #22c55e; } .transfer { stroke: #eab308; }
+  .lbl { font-family: sans-serif; font-size: 11px; fill: #e2e8f0; font-weight: 600; }
+  .sm { font-family: sans-serif; font-size: 9.5px; fill: #94a3b8; }
+  .xs { font-family: sans-serif; font-size: 8.5px; fill: #94a3b8; }
+  .card { background: #111827; border: 1px solid #1f2937; border-left: 4px solid #10b981; border-radius: 6px; padding: 10px 14px; font-size: 13px; line-height: 1.45; }
+  .acct-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .acct { background: #111827; border: 1px solid #1f2937; border-left: 4px solid #22c55e; border-radius: 6px; padding: 10px 14px; font-size: 12.5px; line-height: 1.5; }
+  .acct h3 { font-size: 13px; color: #6ee7b7; margin-bottom: 6px; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cmp div { background: #111827; border: 1px solid #1f2937; border-radius: 6px; padding: 10px 14px; font-size: 12.5px; line-height: 1.5; }
+  .cmp h3 { font-size: 12px; margin-bottom: 6px; }
+  .v1 { border-left: 4px solid #64748b; } .v2 { border-left: 4px solid #10b981; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BATTERSEA VILLAGE ESTATE — FINANCIAL ARRANGEMENT</h1>
+  <div class="sub">v2 · prepared with the board · service charges, BVL company funds, and the four accounts</div>
+  <div class="prov">v2 — prepared with [director's name], [date] — adopted by the board [date / minute ref] — to be reviewed when the annual accounts are filed</div>
+  <div class="nav">
+    <button id="btn0" class="act" onclick="showTab(0)">1. The estate financial arrangement</button>
+    <button id="btn1" onclick="showTab(1)">2. The four BVL accounts</button>
+    <button id="btn2" onclick="showTab(2)">3. What changed from v1</button>
+  </div>
+</header>
+
+<!-- TAB 1: FULL ARRANGEMENT -->
+<div id="tab0" class="view active">
+        <svg viewBox="0 0 1180 760">
+    <text x="590" y="22" text-anchor="middle" class="lbl">BATTERSEA VILLAGE ESTATE — FINANCIAL ARRANGEMENT</text>
+    <text x="590" y="38" text-anchor="middle" class="xs">Service charge operation on the left · BVL company operation on the right · one trustee boundary between them</text>
+
+    <!-- LEFT: SERVICE CHARGE OPERATION -->
+    <rect x="20" y="55" width="520" height="640" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-dasharray="5 3"/>
+    <text x="280" y="70" text-anchor="middle" class="lbl" fill="#93c5fd">SERVICE CHARGE OPERATION —</text>
+    <text x="280" y="86" text-anchor="middle" class="lbl" fill="#93c5fd">DEMANDS AND PAYMENTS HELD IN TRUST BY MANAGING AGENT</text>
+
+    <!-- S1 -->
+    <rect x="50" y="95" width="200" height="38" rx="4" fill="#1e293b" stroke="#3b82f6"/>
+    <circle cx="50" cy="95" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="50" y="95" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">S1</text>
+    <text x="150" y="118" text-anchor="middle" class="sm">283 flats pay the service charge</text>
+
+    <!-- S2 -->
+    <rect x="50" y="155" width="220" height="44" rx="4" fill="#1e293b" stroke="#3b82f6"/>
+    <circle cx="50" cy="155" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="50" y="155" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">S2</text>
+    <text x="160" y="173" text-anchor="middle" class="sm">JCF client accounts</text>
+    <text x="160" y="188" text-anchor="middle" class="xs">managed by the managing agent</text>
+
+    <!-- S3 -->
+    <rect x="50" y="225" width="150" height="46" rx="4" fill="#1e293b" stroke="#3b82f6"/>
+    <circle cx="50" cy="225" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="50" y="225" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">S3</text>
+    <text x="125" y="243" text-anchor="middle" class="sm">Running costs</text>
+    <text x="125" y="257" text-anchor="middle" class="xs">for each house — set by MA</text>
+
+    <!-- S4 -->
+    <rect x="215" y="225" width="150" height="46" rx="4" fill="#1e293b" stroke="#3b82f6"/>
+    <circle cx="215" cy="225" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="215" y="225" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">S4</text>
+    <text x="290" y="243" text-anchor="middle" class="sm">Reserve funds</text>
+    <text x="290" y="257" text-anchor="middle" class="xs">houses &amp; car parks — set by BVL</text>
+
+    <!-- S5 -->
+    <rect x="380" y="225" width="140" height="46" rx="4" fill="#1e293b" stroke="#3b82f6"/>
+    <circle cx="380" cy="225" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="380" y="225" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">S5</text>
+    <text x="450" y="243" text-anchor="middle" class="sm">Ground rent</text>
+    <text x="450" y="257" text-anchor="middle" class="xs">collected by JCF</text>
+
+    <!-- S6: BVRA info box -->
+    <rect x="215" y="290" width="305" height="64" rx="4" fill="#0f172a" stroke="#64748b" stroke-dasharray="3 3"/>
+    <circle cx="215" cy="290" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="215" y="290" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">S6</text>
+    <text x="367" y="308" text-anchor="middle" class="xs" fill="#cbd5e1">BVRA voluntary subscriptions</text>
+    <text x="367" y="322" text-anchor="middle" class="xs">The managing agent no longer collects these,</text>
+    <text x="367" y="334" text-anchor="middle" class="xs">since June 2026 — paid directly to the BVRA</text>
+    <text x="367" y="346" text-anchor="middle" class="xs">account by contributing residents</text>
+
+    <!-- S7 -->
+    <rect x="50" y="375" width="470" height="46" rx="4" fill="#1e293b" stroke="#3b82f6"/>
+    <circle cx="50" cy="375" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="50" y="375" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">S7</text>
+    <text x="285" y="393" text-anchor="middle" class="sm">Contractors · maintenance · insurance · utilities</text>
+    <text x="285" y="408" text-anchor="middle" class="xs">paid from running costs and reserve funds</text>
+
+    <!-- S8: note -->
+    <text x="280" y="455" text-anchor="middle" class="xs" fill="#fde047">S8 — These funds are held in trust — they are not BVL's money</text>
+
+    <!-- TRUSTEE BOUNDARY -->
+    <line x1="560" y1="55" x2="560" y2="695" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="560" y="716" text-anchor="middle" class="xs" fill="#fde047">TRUSTEE BOUNDARY</text>
+
+    <!-- RIGHT: BVL COMPANY OPERATION -->
+    <rect x="580" y="55" width="580" height="640" rx="8" fill="#0f172a" stroke="#22c55e" stroke-dasharray="5 3"/>
+    <text x="870" y="76" text-anchor="middle" class="lbl" fill="#6ee7b7">BVL COMPANY OPERATION — COMPANY FUNDS</text>
+    <text x="870" y="92" text-anchor="middle" class="xs">BVL directors manage company finance on behalf of shareholders</text>
+
+    <!-- INCOME BAND -->
+    <rect x="610" y="108" width="250" height="88" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="610" cy="108" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="610" y="108" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C1</text>
+    <text x="735" y="126" text-anchor="middle" class="sm">Income</text>
+    <text x="735" y="142" text-anchor="middle" class="xs">1) ground rent from Eaton Drive right of way</text>
+    <text x="735" y="155" text-anchor="middle" class="xs">2) lease extension premiums</text>
+    <text x="735" y="168" text-anchor="middle" class="xs">3) BVL share purchases</text>
+    <text x="735" y="184" text-anchor="middle" class="xs">4) quarterly ground rent transfer from JCF</text>
+
+    <!-- THE ACCOUNTS BAND -->
+    <rect x="600" y="215" width="540" height="143" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+    <!-- C2 a/c1 Current -->
+    <rect x="662" y="245" width="150" height="46" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="662" cy="245" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="662" y="245" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C2</text>
+    <text x="737" y="262" text-anchor="middle" class="sm">a/c1 — Current</text>
+    <text x="737" y="276" text-anchor="middle" class="xs">company business</text>
+
+    <!-- C4 a/c2 Reserve -->
+    <rect x="928" y="245" width="150" height="46" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="928" cy="245" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="928" y="245" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C4</text>
+    <text x="1003" y="262" text-anchor="middle" class="sm">a/c2 — Reserve</text>
+    <text x="1003" y="276" text-anchor="middle" class="xs">~£166k</text>
+
+    <!-- C7 a/c4 Lease Extension -->
+    <rect x="662" y="300" width="150" height="46" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="662" cy="300" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="662" y="300" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C7</text>
+    <text x="737" y="317" text-anchor="middle" class="sm">a/c4 — Lease Ext.</text>
+    <text x="737" y="331" text-anchor="middle" class="xs">premiums &amp; fees</text>
+
+    <!-- C9 a/c3 Launderette -->
+    <rect x="928" y="300" width="150" height="46" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="928" cy="300" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="928" y="300" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C9</text>
+    <text x="1003" y="317" text-anchor="middle" class="sm">a/c3 — Launderette</text>
+    <text x="1003" y="331" text-anchor="middle" class="xs">self-funding</text>
+
+    <!-- C3 other business expenditure -->
+    <rect x="662" y="390" width="150" height="46" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="662" cy="390" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="662" y="390" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C3</text>
+    <text x="737" y="407" text-anchor="middle" class="sm">Other business</text>
+    <text x="737" y="421" text-anchor="middle" class="xs">expenditure</text>
+
+    <!-- C5 Reserves -->
+    <rect x="928" y="390" width="150" height="46" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="928" cy="390" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="928" y="390" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C5</text>
+    <text x="1003" y="407" text-anchor="middle" class="sm">Reserves uses</text>
+    <text x="1003" y="421" text-anchor="middle" class="xs">loans · works</text>
+
+    <!-- C6 lease extension request -->
+    <rect x="662" y="480" width="150" height="60" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="662" cy="480" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="662" y="480" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C6</text>
+    <text x="737" y="497" text-anchor="middle" class="sm">Shareholders</text>
+    <text x="737" y="511" text-anchor="middle" class="sm">requesting lease</text>
+    <text x="737" y="525" text-anchor="middle" class="xs">extension</text>
+
+    <!-- C8 Solicitors -->
+    <rect x="928" y="480" width="150" height="60" rx="4" fill="#1e293b" stroke="#22c55e"/>
+    <circle cx="928" cy="480" r="9" fill="#fbbf24" stroke="#0b0f17" stroke-width="1.5"/>
+    <text x="928" y="480" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#0b0f17">C8</text>
+    <text x="1003" y="497" text-anchor="middle" class="sm">Solicitors</text>
+    <text x="1003" y="511" text-anchor="middle" class="xs">lease ext. fees</text>
+    <text x="1003" y="525" text-anchor="middle" class="xs">&amp; HMLR fees</text>
+
+    <!-- ARROWS: all routed through the central channel or the margins -->
+
+       <!-- ARROWS: routed in lanes, never through boxes -->
+
+    <!-- C1 -> C2 : left margin -->
+      <!-- C1 -> C2 : straight down -->
+    <path d="M737,196 L737,241" class="flow own" stroke="#22c55e" fill="none"/>
+    <text x="746" y="232" class="xs" fill="#6ee7b7">income</text>
+      <!-- C1 -> C4 : straight down -->
+     <path d="M860,152 L1003,152 L1003,241" class="flow own" stroke="#22c55e" fill="none"/>
+    <text x="900" y="146" class="xs" fill="#6ee7b7">income</text>
+    <!-- C2 -> C4 : horizontal, lane 1 (y=255) -->
+    <path d="M812,255 L928,255" class="flow own" stroke="#22c55e" fill="none"/>
+    <text x="870" y="248" text-anchor="middle" class="xs" fill="#6ee7b7">surplus</text>
+
+    <!-- C2 -> C3 : lane 2 (x=835), leaves C2 right, down, into C3 right -->
+    <path d="M812,275 L835,275 L835,400 L812,400" class="flow own" stroke="#22c55e" fill="none"/>
+    <text x="843" y="340" class="xs" fill="#6ee7b7">pays</text>
+
+     <!-- C4 -> C5 : down the right margin, around C9 -->
+    <path d="M1078,268 L1120,268 L1120,413 L1078,413" class="flow own" stroke="#22c55e" fill="none"/>
+    <text x="1128" y="340" class="xs" fill="#6ee7b7" transform="rotate(-90 1128 340)">funds</text>
+
+     <!-- C6 -> C7 : down the left margin, around the left of the column -->
+    <path d="M662,510 L620,510 L620,323 L662,323" class="flow own" stroke="#22c55e" fill="none"/>
+    <text x="612" y="418" class="xs" fill="#6ee7b7" transform="rotate(-90 612 418)">request</text>
+
+    <!-- C7 -> C8 : fees across the central channel -->
+      <!-- C7 -> C8 : fees, routed down the central channel -->
+    <path d="M812,323 L870,323 L870,510 L928,510" class="flow own" stroke="#22c55e" fill="none"/>
+    <text x="878" y="418" class="xs" fill="#6ee7b7" transform="rotate(-90 878 418)">fees</text>
+    <!-- CROSSING: ground rent from S5 to C1 -->
+    <!-- CROSSING: ground rent from S5 to C1 -->
+    <path d="M520,248 L550,248 L550,152 L610,152" stroke="#eab308" stroke-width="3.5" stroke-dasharray="9 7" fill="none"/>
+    <text x="565" y="140" text-anchor="middle" class="xs" fill="#fde047">quarterly ground rent → C1</text>
+
+    <!-- FOOTNOTES -->
+    <text x="870" y="590" text-anchor="middle" class="xs" fill="#fde047">C10 — BVL's own funds — held by the company, on behalf of its shareholders</text>
+    <text x="870" y="610" text-anchor="middle" class="xs">C11 — 2 of the 283 flats are owned by BVL itself</text>
+  </svg>
+  <div class="card"><strong>The one thing to take away:</strong> the service charge operation (left) is held in trust by the managing agent and is <em>not</em> BVL's money. BVL's company operation (right) is its own funds, managed by the directors on behalf of shareholders, across four numbered accounts. The only regular crossing of the trustee boundary is the quarterly transfer of collected ground rent from JCF to the BVL Current Account.</div>
+</div>
+
+<!-- TAB 2: THE FOUR ACCOUNTS -->
+<div id="tab1" class="view">
+  <div class="acct-grid">
+    <div class="acct"><h3>a/c1 — Current Account</h3>Company business. Receives income (ground rent from Eaton Drive right of way, lease extension premiums, BVL share purchases, quarterly ground rent transfer from JCF). Pays expenditure: accountants, company secretary, Companies House, HMRC, and other business expenditure — maintenance, porters and lodge.</div>
+    <div class="acct"><h3>a/c2 — BVL Reserve Account</h3>Holds BVL's reserve funds (~£166k). Used for repayable loans for critical works, non-service-charge works benefiting the majority, and charitable donations (with shareholder approval). <em>Not</em> the same as the service charge reserve fund, which sits on the trust side.</div>
+    <div class="acct"><h3>a/c3 — Launderette Account</h3>Self-funding. A cash payments conduit: residents' cash payments are banked here, cleared, and the bulk transferred to the JCF launderette account. A small amount is retained to cover bank charges.</div>
+    <div class="acct"><h3>a/c4 — Lease Extension Account</h3>Lease extension premiums, transferred to BVL on HMLR (Land Registry) registration. Legal fees are held on behalf of the solicitors (Fladgate / Wedlake Bell) and paid when invoiced.</div>
+  </div>
+  <div class="card"><strong>Why the numbering matters:</strong> the four accounts are the company's own money. The service charge client accounts on the left of the main diagram are <em>not</em> BVL accounts — they are held in trust by JCF. Keeping the numbering explicit makes that distinction visible at a glance, and makes it harder for anyone to conflate "the reserves" with "the reserve fund."</div>
+</div>
+
+<!-- TAB 3: V1 VS V2 -->
+<div id="tab2" class="view">
+  <div class="cmp">
+    <div class="v1"><h3>v1 — resident's version (November 2026)</h3>
+      Built from publicly available information, without access to the accounts. Purpose: to show that a proposed charitable donation would not come from service charges. Two panels: service charge money (held in trust) and BVL's own money. Three BVL accounts. No account numbers. Ground rent described as the main income. No BVRA box, no Solicitors box, no mention of the 2 BVL-owned flats.
+    </div>
+    <div class="v2"><h3>v2 — prepared with the board (November 2026)</h3>
+      Built with the board's information. Purpose: a comprehensive estate financial arrangement, adopted as a company document. Retitled to cover the whole estate. Trust line moved inside the account description. Who sets running costs and reserve funds made explicit. Ground rent box expanded (283 flats, 167 spaces, waived for 281 lessees, expires 2106, quarterly transfer). Four accounts numbered a/c1–a/c4. BVRA subscriptions noted as now paid directly. Solicitors box added. Two company-owned flats noted.
+    </div>
+  </div>
+  <div class="card"><strong>What the comparison shows:</strong> v1 was accurate on the point it was making — the donation would not come from service charges — but it was not a comprehensive picture. v2 is the corrected, board-approved version. Keeping both on record, dated, is the point: the improvement is visible, and so is the process by which it happened. This is the same corrigibility principle as the decisions log.</div>
+</div>
+
+<script>
+function showTab(i){
+  for(let k=0;k<3;k++){
+    const b=document.getElementById("btn"+k), t=document.getElementById("tab"+k);
+    if(b) b.className = (k===i ? "act" : "");
+    if(t) t.className = (k===i ? "view active" : "view");
+  }
+}
+let off=0;
+function loop(){
+  off-=0.3;
+  document.querySelectorAll(".flow").forEach(e=>e.setAttribute("stroke-dashoffset", off));
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
 
